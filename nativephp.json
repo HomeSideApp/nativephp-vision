@@ -1,0 +1,60 @@
+{
+    "namespace": "HomeSideVision",
+    "platforms": [
+        "android"
+    ],
+    "bridge_functions": [
+        {
+            "name": "Vision.Scan",
+            "android": "cloud.homeside.vision.VisionFunctions.Scan",
+            "description": "Open the live camera scanner for barcodes and QR codes"
+        },
+        {
+            "name": "Vision.ScanImage",
+            "android": "cloud.homeside.vision.VisionFunctions.ScanImage",
+            "description": "Detect barcodes and QR codes in a local image file"
+        },
+        {
+            "name": "Vision.RecognizeText",
+            "android": "cloud.homeside.vision.VisionFunctions.RecognizeText",
+            "description": "Run offline OCR on a local image file"
+        },
+        {
+            "name": "Vision.Cancel",
+            "android": "cloud.homeside.vision.VisionFunctions.Cancel",
+            "description": "Cancel the active live scan session"
+        }
+    ],
+    "events": [
+        "HomeSide\\Vision\\Events\\CodeScanned",
+        "HomeSide\\Vision\\Events\\CodesDetected",
+        "HomeSide\\Vision\\Events\\ScanCancelled",
+        "HomeSide\\Vision\\Events\\ScanFailed",
+        "HomeSide\\Vision\\Events\\TextRecognized",
+        "HomeSide\\Vision\\Events\\RecognitionFailed"
+    ],
+    "android": {
+        "min_version": 23,
+        "permissions": [
+            "android.permission.CAMERA"
+        ],
+        "dependencies": {
+            "implementation": [
+                "androidx.camera:camera-core:1.4.1",
+                "androidx.camera:camera-camera2:1.4.1",
+                "androidx.camera:camera-lifecycle:1.4.1",
+                "androidx.camera:camera-view:1.4.1",
+                "com.google.guava:guava:33.4.0-android"
+            ]
+        }
+    },
+    "ios": {
+        "min_version": "13.0",
+        "info_plist": {
+            "NSCameraUsageDescription": "This app uses the camera to scan barcodes and QR codes and to analyze photos."
+        }
+    },
+    "hooks": {
+        "post_compile": "nativephp:vision:apply-mlkit-mode"
+    }
+}
